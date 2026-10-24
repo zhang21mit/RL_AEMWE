@@ -1,0 +1,3 @@
+t_s,Voltage_V,Current_A,current_density_Acm2,row_index,t_relative_s,segment_index
+0.0,1.509436,0.6003584,0.1500896,0,0.0,1
+10.249,1.510467,0.5560622,0.13901555,1,10.249,1

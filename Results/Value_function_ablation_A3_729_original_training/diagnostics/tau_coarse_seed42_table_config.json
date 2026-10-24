@@ -1,0 +1,62 @@
+{
+  "bin_counts": [
+    3
+  ],
+  "table_budget": 81,
+  "tau_bin_interval": 0.13333334028720856,
+  "table_effective_cells": 3,
+  "unused_storage_slots": 78,
+  "table_axis_features": [
+    "tau"
+  ],
+  "feature_bounds": [
+    [
+      0.0,
+      0.4
+    ],
+    [
+      0.0,
+      799.0
+    ],
+    [
+      0.0,
+      1175.56
+    ],
+    [
+      0.0,
+      12.0
+    ],
+    [
+      0.0,
+      200.0
+    ],
+    [
+      0.0,
+      12.0
+    ],
+    [
+      0.0,
+      12.0
+    ],
+    [
+      0.0,
+      900.0
+    ],
+    [
+      0.0,
+      12.0
+    ],
+    [
+      0.0,
+      12.0
+    ]
+  ],
+  "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+  "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+  "unvisited_value": 0.0,
+  "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+  "value_parameter_count": 81,
+  "equal_resolution_dense_cells": 81,
+  "equal_resolution_dense_value_bytes": 324,
+  "representation": "bin-based table; declared per-model capacity, no value neural network"
+}

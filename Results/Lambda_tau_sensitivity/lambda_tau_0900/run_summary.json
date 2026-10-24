@@ -1,0 +1,9 @@
+{
+  "lambda_tau": 900.0,
+  "steps": 799,
+  "total_h2_kg": 0.0575048722,
+  "total_tau_increment": 0.0533981392,
+  "total_degradation_penalty": 48.0583224518,
+  "final_cumulative_reward": 758.2512738348,
+  "final_step_voltage_v": 1.5764443874
+}

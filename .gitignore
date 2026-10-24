@@ -1,0 +1,24 @@
+# Local operating-system and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local credentials and temporary outputs
+.env
+.env.*
+!.env.example
+output/
+outputs/
+tmp/
+*_response_draft.md
+
+# Large intermediate diagnostics omitted in the source repository
+Results/**/_squared_error_vs_time_all_trajectories.txt

@@ -1,0 +1,144 @@
+{
+  "shared_settings": {
+    "device": "cuda",
+    "model_file": "/content/RL_AEMWE/Results/Voltage predictor/model.pt",
+    "v0_file": "/content/RL_AEMWE/Data/Benchmark/fitted_parameters.json",
+    "cost_file": "/content/RL_AEMWE/cost_200h.txt",
+    "epochs": 20,
+    "rollouts_per_epoch": 30,
+    "roll_shift": 80,
+    "gamma": 0.99,
+    "lambda_tau": 1200.0,
+    "max_delta_i": 0.4,
+    "max_ramp_a_per_s": 0.2,
+    "tau_max": 0.4,
+    "tau_points": 81,
+    "integration_points": 90,
+    "max_steps": null,
+    "table_budget": 81,
+    "a3_table_budget": 729,
+    "bins_a1": [
+      9,
+      9
+    ],
+    "bins_a2": [
+      9,
+      3,
+      3
+    ],
+    "bins_a3": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coarse_tau_bins": 3,
+    "checkpoint_every": 1,
+    "diagnostic_test_fraction": 0.2,
+    "diagnostic_split_seed": 2026,
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "feature_schema": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a",
+      "history_older_end_a",
+      "history_latest_duration_s",
+      "history_latest_start_a",
+      "history_latest_end_a"
+    ],
+    "method_notes": {
+      "terminal": "Original behavior for EVERY variant: score every action, including the last optimized decision, with r + gamma*V(next_state). Realized return targets end at the last optimized reward with no terminal value. The original action-scoring/target distinction is preserved for A0 fidelity.",
+      "history": "Ten raw state fields are recorded. At decision boundaries, history is exactly the preceding ramp followed by a constant-current hold. Current, prior ramp duration and prior ramp start current determine all six history fields (900 s total); initial missing history has zero duration/start and decision_index=0. A3 bins these six independent coordinates, not redundant history endpoints. Coarse bins still aggregate different histories.",
+      "hold": "Original len(price)-1 optimized intervals, then one unchanged-current hold reported separately. Hold excluded from all return targets.",
+      "anchors": "Original policy.policy implementation; rate constraint uses previous-pass anchor current, not preceding physical current. Same pass budgets; realized candidate counts may differ with learned anchors.",
+      "prices": "Circular offsets reuse one observed price record, not independent market data. No phase or future-price feature is supplied; even full remains an approximation across pooled offsets.",
+      "diagnostic": "Separate bin tables fit common fixed CM-policy returns, with entire circular offsets withheld. A0 is the original tau-bin estimator refitted to these targets, not ground truth. A tau-only diagnostic matching A3 tau bins helps distinguish coarsening from additional conditioning. No test-target tuning.",
+      "evaluation": "Replay/report final optimized schedule, without an extra policy-improvement pass. Final saved critic is fitted after that schedule was generated.",
+      "voltage_metric": "degradation_component_at_3acm2_mv = 1000*f_theta(3 A/cm2)*terminal_tau; excludes transient correction and low-current relaxation, and is not a measured voltage increment.",
+      "reward_units": "Original simulator reward = 10000*net_revenue_USD - lambda_tau*delta_tau, subject to floating-point integration roundoff. Within-step voltage uses tau before the interval, as in the original implementation.",
+      "error_target": "G_k = sum from j=k to H-1 of gamma^(j-k)*r_j, computed directly from COMMON fixed CM-policy simulator trajectories. This is not experimental ground truth, an optimal value, or the saved table. Diagnostic critics are fitted separately from control critics.",
+      "compute": "A0/A1/A2 default to81 value slots each; A3 has a separate default729-cell budget (nine times larger). Effective cells and allocated capacity are reported separately. Timings are measured, not assumed slower for A3. Action selection is a SUBSET of rollout time. runtime_seconds excludes setup, diagnostics, plotting and final saves. CPU seconds are not GPU time; sampled RSS/CUDA allocator peaks include the frozen voltage simulator. Equal-resolution dense size is calculated only, never allocated.",
+      "budget_interpretation": "A3 is allowed more cells than A0/A1/A2, so this is not a strictly equal-capacity comparison. Adding information still changes per-axis resolution; worse A3 does not establish that tau is sufficient. The coarsened tau-only diagnostic matches A3 tau resolution. Future neural value approximators are a possibility, not evaluated here.",
+      "missing_bins": "Original behavior: unvisited cells start at zero; cells visited in prior epochs retain their previous value until updated. There is no tau-only fallback, interpolation, or extra neural model. Control miss rate counts all evaluated continuation lookups, including the last decision and candidates later rejected by constraints.",
+      "return_calculation": "Original numerical routine: np.dot(rewards[k:], gamma**np.linspace(0, H-k-1, H-k)) for every k. No backwards-recursion replacement; reward_sum and discounted_return_start are logged separately for every rollout and averaged separately per epoch.",
+      "execution": "Frozen voltage predictor loaded once per model and reset to the same initial state for every rollout; no gradient graphs are built. Extra voltage/physical reporting is computed only for the first rollout of each epoch. These avoid repeated loading and unused computations; all variants share these optimizations. This is not a benchmark of the original script's implementation overhead.",
+      "repeats": "Table fitting and simulator are deterministic. Seed repeats measure timing variability, not independent outcome uncertainty; the diagnostic train/test split is fixed separately."
+    },
+    "input_sha256": {
+      "model_file": "1f791a269fd7167f05f552b5bf2e198c13da3786a9566558602f3fa2f54f2159",
+      "v0_file": "1b637e88eb72ebf4b2184c6b7201401e5a7c61b9eb3caa9bed0b0e7686d1c587",
+      "cost_file": "d1517264e2963fee408b9cfbef1003e7bd146b86ab198b5f0191bf9816e91e4d"
+    },
+    "source_sha256": {
+      "extension": "a73123a9d00a0b95824b5efdd992e3e52bbb65b8a43788caea2235dce4305983",
+      "simulator": "6258397d4e1ccb5b4039e12437a7c35164ac6e1745f8fe81aae85135850243de",
+      "surrogate_architecture": "f8536b47b0812b237d113428036dfeb721fffa33d51f4e91b34f06191248646e"
+    }
+  },
+  "initial_models": [
+    "tau",
+    "tau_time",
+    "tau_time_price",
+    "full"
+  ],
+  "initial_seeds": [
+    42
+  ],
+  "torch_version": "2.11.0+cu130",
+  "hardware": {
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch_version": "2.11.0+cu130",
+    "device": "cuda",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "cpu_threads": 6,
+    "rss_sampling_period_seconds": 0.05
+  }
+}

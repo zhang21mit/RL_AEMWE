@@ -1,0 +1,326 @@
+category,model,label,seed,metric,value
+training_summary,full,A3 + current + history,42,active_input_scalars,6.0
+training_summary,full,A3 + current + history,42,value_parameter_count,729.0
+training_summary,full,A3 + current + history,42,table_budget,729.0
+training_summary,full,A3 + current + history,42,table_allocated_cells,729.0
+training_summary,full,A3 + current + history,42,table_effective_cells,729.0
+training_summary,full,A3 + current + history,42,table_occupied_cells,34.0
+training_summary,full,A3 + current + history,42,table_coverage_fraction,0.04663923182441701
+training_summary,full,A3 + current + history,42,table_value_storage_bytes,2916.0
+training_summary,full,A3 + current + history,42,table_auxiliary_storage_bytes,5832.0
+training_summary,full,A3 + current + history,42,equal_resolution_dense_cells,282429536481.0
+training_summary,full,A3 + current + history,42,equal_resolution_dense_value_bytes,1129718145924.0
+training_summary,full,A3 + current + history,42,control_value_queries,1058868720.0
+training_summary,full,A3 + current + history,42,control_unseen_bin_fraction,0.2281785101745191
+training_summary,full,A3 + current + history,42,epochs,20.0
+training_summary,full,A3 + current + history,42,rollouts_per_epoch,30.0
+training_summary,full,A3 + current + history,42,unique_training_offsets,10.0
+training_summary,full,A3 + current + history,42,candidate_evaluations,1058868720.0
+training_summary,full,A3 + current + history,42,candidate_reward_batch_calls,455430.0
+training_summary,full,A3 + current + history,42,runtime_seconds,5657.834732578998
+training_summary,full,A3 + current + history,42,setup_seconds_current_session,0.008303894999698969
+training_summary,full,A3 + current + history,42,setup_seconds,0.008303894999698969
+training_summary,full,A3 + current + history,42,fit_seconds_total,0.1969027820014162
+training_summary,full,A3 + current + history,42,rollout_seconds_total,5656.7637309280035
+training_summary,full,A3 + current + history,42,action_selection_seconds_total,3707.8344332379856
+training_summary,full,A3 + current + history,42,training_cpu_seconds_total,5668.498232018004
+training_summary,full,A3 + current + history,42,gradient_updates_total,0.0
+training_summary,full,A3 + current + history,42,training_tau_min,0.0
+training_summary,full,A3 + current + history,42,training_tau_max,0.12101814895868301
+training_summary,full,A3 + current + history,42,peak_process_rss_mb,1166.2421875
+training_summary,full,A3 + current + history,42,peak_cuda_allocated_mb,348.8408203125
+training_summary,full,A3 + current + history,42,peak_cuda_reserved_mb,906.0
+training_summary,full,A3 + current + history,42,optimized_intervals,799.0
+training_summary,full,A3 + current + history,42,hold_intervals,1.0
+training_summary,full,A3 + current + history,42,duration_h,200.0
+training_summary,full,A3 + current + history,42,reward_sum_optimized,743.5113294613548
+training_summary,full,A3 + current + history,42,discounted_return_optimized,11.261732417522541
+training_summary,full,A3 + current + history,42,reward_sum_with_hold,743.3692110520788
+training_summary,full,A3 + current + history,42,discounted_return_with_hold,11.261686161229974
+training_summary,full,A3 + current + history,42,terminal_tau_optimized,0.048623815178871155
+training_summary,full,A3 + current + history,42,terminal_tau_with_hold,0.04867837297570077
+training_summary,full,A3 + current + history,42,hydrogen_kg_with_hold,0.05795761320232425
+training_summary,full,A3 + current + history,42,energy_kwh_with_hold,3.243829168027573
+training_summary,full,A3 + current + history,42,sec_kwh_per_kg_with_hold,55.968991626754686
+training_summary,full,A3 + current + history,42,electricity_cost_usd_with_hold,0.08152336639381488
+training_summary,full,A3 + current + history,42,hydrogen_revenue_usd_with_hold,0.16170174083448466
+training_summary,full,A3 + current + history,42,net_revenue_usd_with_hold,0.08017837444066978
+training_summary,full,A3 + current + history,42,degradation_penalty_optimized,58.348578214645386
+training_summary,full,A3 + current + history,42,degradation_penalty_with_hold,58.41404757084092
+training_summary,full,A3 + current + history,42,degradation_component_at_3acm2_mv_optimized,57.492392743760945
+training_summary,full,A3 + current + history,42,degradation_component_at_3acm2_mv_with_hold,57.55690142682137
+training_summary,tau,A0 tau table,42,active_input_scalars,1.0
+training_summary,tau,A0 tau table,42,value_parameter_count,81.0
+training_summary,tau,A0 tau table,42,table_budget,81.0
+training_summary,tau,A0 tau table,42,table_allocated_cells,81.0
+training_summary,tau,A0 tau table,42,table_effective_cells,81.0
+training_summary,tau,A0 tau table,42,table_occupied_cells,25.0
+training_summary,tau,A0 tau table,42,table_coverage_fraction,0.30864197530864196
+training_summary,tau,A0 tau table,42,table_value_storage_bytes,324.0
+training_summary,tau,A0 tau table,42,table_auxiliary_storage_bytes,648.0
+training_summary,tau,A0 tau table,42,equal_resolution_dense_cells,81.0
+training_summary,tau,A0 tau table,42,equal_resolution_dense_value_bytes,324.0
+training_summary,tau,A0 tau table,42,control_value_queries,1031512680.0
+training_summary,tau,A0 tau table,42,control_unseen_bin_fraction,0.0
+training_summary,tau,A0 tau table,42,epochs,20.0
+training_summary,tau,A0 tau table,42,rollouts_per_epoch,30.0
+training_summary,tau,A0 tau table,42,unique_training_offsets,10.0
+training_summary,tau,A0 tau table,42,candidate_evaluations,1031512680.0
+training_summary,tau,A0 tau table,42,candidate_reward_batch_calls,455430.0
+training_summary,tau,A0 tau table,42,runtime_seconds,5147.448055811999
+training_summary,tau,A0 tau table,42,setup_seconds_current_session,0.05310289599992757
+training_summary,tau,A0 tau table,42,setup_seconds,0.10695592199999737
+training_summary,tau,A0 tau table,42,fit_seconds_total,0.13058899300085614
+training_summary,tau,A0 tau table,42,rollout_seconds_total,5146.491946862999
+training_summary,tau,A0 tau table,42,action_selection_seconds_total,3203.4688094128114
+training_summary,tau,A0 tau table,42,training_cpu_seconds_total,5157.567829794999
+training_summary,tau,A0 tau table,42,gradient_updates_total,0.0
+training_summary,tau,A0 tau table,42,training_tau_min,0.0
+training_summary,tau,A0 tau table,42,training_tau_max,0.12101814895868301
+training_summary,tau,A0 tau table,42,peak_process_rss_mb,1165.25390625
+training_summary,tau,A0 tau table,42,peak_cuda_allocated_mb,348.83349609375
+training_summary,tau,A0 tau table,42,peak_cuda_reserved_mb,630.0
+training_summary,tau,A0 tau table,42,optimized_intervals,799.0
+training_summary,tau,A0 tau table,42,hold_intervals,1.0
+training_summary,tau,A0 tau table,42,duration_h,200.0
+training_summary,tau,A0 tau table,42,reward_sum_optimized,745.1378797143698
+training_summary,tau,A0 tau table,42,discounted_return_optimized,11.820792467029058
+training_summary,tau,A0 tau table,42,reward_sum_with_hold,745.0001308917999
+training_summary,tau,A0 tau table,42,discounted_return_with_hold,11.820747632937042
+training_summary,tau,A0 tau table,42,terminal_tau_optimized,0.04724537953734398
+training_summary,tau,A0 tau table,42,terminal_tau_with_hold,0.04729525804214063
+training_summary,tau,A0 tau table,42,hydrogen_kg_with_hold,0.05781900805391017
+training_summary,tau,A0 tau table,42,energy_kwh_with_hold,3.233461943983171
+training_summary,tau,A0 tau table,42,sec_kwh_per_kg_with_hold,55.92385709848751
+training_summary,tau,A0 tau table,42,electricity_cost_usd_with_hold,0.08113954427142842
+training_summary,tau,A0 tau table,42,hydrogen_revenue_usd_with_hold,0.1613150324704094
+training_summary,tau,A0 tau table,42,net_revenue_usd_with_hold,0.08017548819898099
+training_summary,tau,A0 tau table,42,degradation_penalty_optimized,56.694455444812775
+training_summary,tau,A0 tau table,42,degradation_penalty_with_hold,56.75430965056876
+training_summary,tau,A0 tau table,42,degradation_component_at_3acm2_mv_optimized,55.862541960083334
+training_summary,tau,A0 tau table,42,degradation_component_at_3acm2_mv_with_hold,55.921517887346376
+training_summary,tau_time_price,A2 + price,42,active_input_scalars,3.0
+training_summary,tau_time_price,A2 + price,42,value_parameter_count,81.0
+training_summary,tau_time_price,A2 + price,42,table_budget,81.0
+training_summary,tau_time_price,A2 + price,42,table_allocated_cells,81.0
+training_summary,tau_time_price,A2 + price,42,table_effective_cells,81.0
+training_summary,tau_time_price,A2 + price,42,table_occupied_cells,24.0
+training_summary,tau_time_price,A2 + price,42,table_coverage_fraction,0.2962962962962963
+training_summary,tau_time_price,A2 + price,42,table_value_storage_bytes,324.0
+training_summary,tau_time_price,A2 + price,42,table_auxiliary_storage_bytes,648.0
+training_summary,tau_time_price,A2 + price,42,equal_resolution_dense_cells,531441.0
+training_summary,tau_time_price,A2 + price,42,equal_resolution_dense_value_bytes,2125764.0
+training_summary,tau_time_price,A2 + price,42,control_value_queries,1029580680.0
+training_summary,tau_time_price,A2 + price,42,control_unseen_bin_fraction,0.00031511080802332074
+training_summary,tau_time_price,A2 + price,42,epochs,20.0
+training_summary,tau_time_price,A2 + price,42,rollouts_per_epoch,30.0
+training_summary,tau_time_price,A2 + price,42,unique_training_offsets,10.0
+training_summary,tau_time_price,A2 + price,42,candidate_evaluations,1029580680.0
+training_summary,tau_time_price,A2 + price,42,candidate_reward_batch_calls,455430.0
+training_summary,tau_time_price,A2 + price,42,runtime_seconds,5453.100373895
+training_summary,tau_time_price,A2 + price,42,setup_seconds_current_session,0.00850257700039947
+training_summary,tau_time_price,A2 + price,42,setup_seconds,0.00850257700039947
+training_summary,tau_time_price,A2 + price,42,fit_seconds_total,0.10303743399890664
+training_summary,tau_time_price,A2 + price,42,rollout_seconds_total,5452.107243563994
+training_summary,tau_time_price,A2 + price,42,action_selection_seconds_total,3496.4483655838267
+training_summary,tau_time_price,A2 + price,42,training_cpu_seconds_total,5464.061203144
+training_summary,tau_time_price,A2 + price,42,gradient_updates_total,0.0
+training_summary,tau_time_price,A2 + price,42,training_tau_min,0.0
+training_summary,tau_time_price,A2 + price,42,training_tau_max,0.12101814895868301
+training_summary,tau_time_price,A2 + price,42,peak_process_rss_mb,1165.83984375
+training_summary,tau_time_price,A2 + price,42,peak_cuda_allocated_mb,348.83349609375
+training_summary,tau_time_price,A2 + price,42,peak_cuda_reserved_mb,906.0
+training_summary,tau_time_price,A2 + price,42,optimized_intervals,799.0
+training_summary,tau_time_price,A2 + price,42,hold_intervals,1.0
+training_summary,tau_time_price,A2 + price,42,duration_h,200.0
+training_summary,tau_time_price,A2 + price,42,reward_sum_optimized,744.999786041677
+training_summary,tau_time_price,A2 + price,42,discounted_return_optimized,11.832993239273275
+training_summary,tau_time_price,A2 + price,42,reward_sum_with_hold,744.8618871495128
+training_summary,tau_time_price,A2 + price,42,discounted_return_with_hold,11.83294835633704
+training_summary,tau_time_price,A2 + price,42,terminal_tau_optimized,0.04791652038693428
+training_summary,tau_time_price,A2 + price,42,terminal_tau_with_hold,0.04796639889173093
+training_summary,tau_time_price,A2 + price,42,hydrogen_kg_with_hold,0.057803993724486795
+training_summary,tau_time_price,A2 + price,42,energy_kwh_with_hold,3.2338262317618396
+training_summary,tau_time_price,A2 + price,42,sec_kwh_per_kg_with_hold,55.944685192087924
+training_summary,tau_time_price,A2 + price,42,electricity_cost_usd_with_hold,0.08103094074964742
+training_summary,tau_time_price,A2 + price,42,hydrogen_revenue_usd_with_hold,0.16127314249131816
+training_summary,tau_time_price,A2 + price,42,net_revenue_usd_with_hold,0.08024220174167074
+training_summary,tau_time_price,A2 + price,42,degradation_penalty_optimized,57.49982446432114
+training_summary,tau_time_price,A2 + price,42,degradation_penalty_with_hold,57.55967867007712
+training_summary,tau_time_price,A2 + price,42,degradation_component_at_3acm2_mv_optimized,56.65609329226662
+training_summary,tau_time_price,A2 + price,42,degradation_component_at_3acm2_mv_with_hold,56.71506921952966
+training_summary,tau_time,A1: tau + time,42,active_input_scalars,2.0
+training_summary,tau_time,A1: tau + time,42,value_parameter_count,81.0
+training_summary,tau_time,A1: tau + time,42,table_budget,81.0
+training_summary,tau_time,A1: tau + time,42,table_allocated_cells,81.0
+training_summary,tau_time,A1: tau + time,42,table_effective_cells,81.0
+training_summary,tau_time,A1: tau + time,42,table_occupied_cells,23.0
+training_summary,tau_time,A1: tau + time,42,table_coverage_fraction,0.2839506172839506
+training_summary,tau_time,A1: tau + time,42,table_value_storage_bytes,324.0
+training_summary,tau_time,A1: tau + time,42,table_auxiliary_storage_bytes,648.0
+training_summary,tau_time,A1: tau + time,42,equal_resolution_dense_cells,6561.0
+training_summary,tau_time,A1: tau + time,42,equal_resolution_dense_value_bytes,26244.0
+training_summary,tau_time,A1: tau + time,42,control_value_queries,1029554832.0
+training_summary,tau_time,A1: tau + time,42,control_unseen_bin_fraction,0.007121035006710551
+training_summary,tau_time,A1: tau + time,42,epochs,20.0
+training_summary,tau_time,A1: tau + time,42,rollouts_per_epoch,30.0
+training_summary,tau_time,A1: tau + time,42,unique_training_offsets,10.0
+training_summary,tau_time,A1: tau + time,42,candidate_evaluations,1029554832.0
+training_summary,tau_time,A1: tau + time,42,candidate_reward_batch_calls,455430.0
+training_summary,tau_time,A1: tau + time,42,runtime_seconds,5389.670778673999
+training_summary,tau_time,A1: tau + time,42,setup_seconds_current_session,0.008424603999628744
+training_summary,tau_time,A1: tau + time,42,setup_seconds,0.008424603999628744
+training_summary,tau_time,A1: tau + time,42,fit_seconds_total,0.08885444099632878
+training_summary,tau_time,A1: tau + time,42,rollout_seconds_total,5388.7053479279975
+training_summary,tau_time,A1: tau + time,42,action_selection_seconds_total,3444.163335528585
+training_summary,tau_time,A1: tau + time,42,training_cpu_seconds_total,5399.813108278001
+training_summary,tau_time,A1: tau + time,42,gradient_updates_total,0.0
+training_summary,tau_time,A1: tau + time,42,training_tau_min,0.0
+training_summary,tau_time,A1: tau + time,42,training_tau_max,0.12101814895868301
+training_summary,tau_time,A1: tau + time,42,peak_process_rss_mb,1165.6171875
+training_summary,tau_time,A1: tau + time,42,peak_cuda_allocated_mb,348.83349609375
+training_summary,tau_time,A1: tau + time,42,peak_cuda_reserved_mb,906.0
+training_summary,tau_time,A1: tau + time,42,optimized_intervals,799.0
+training_summary,tau_time,A1: tau + time,42,hold_intervals,1.0
+training_summary,tau_time,A1: tau + time,42,duration_h,200.0
+training_summary,tau_time,A1: tau + time,42,reward_sum_optimized,744.999639455229
+training_summary,tau_time,A1: tau + time,42,discounted_return_optimized,11.832993174421574
+training_summary,tau_time,A1: tau + time,42,reward_sum_with_hold,744.8617406226695
+training_summary,tau_time,A1: tau + time,42,discounted_return_with_hold,11.832948291504742
+training_summary,tau_time,A1: tau + time,42,terminal_tau_optimized,0.0479162372648716
+training_summary,tau_time,A1: tau + time,42,terminal_tau_with_hold,0.04796611576966825
+training_summary,tau_time,A1: tau + time,42,hydrogen_kg_with_hold,0.057804180658372034
+training_summary,tau_time,A1: tau + time,42,energy_kwh_with_hold,3.233839014914036
+training_summary,tau_time,A1: tau + time,42,sec_kwh_per_kg_with_hold,55.94472541746277
+training_summary,tau_time,A1: tau + time,42,electricity_cost_usd_with_hold,0.0810315108638162
+training_summary,tau_time,A1: tau + time,42,hydrogen_revenue_usd_with_hold,0.161273664036858
+training_summary,tau_time,A1: tau + time,42,net_revenue_usd_with_hold,0.0802421531730418
+training_summary,tau_time,A1: tau + time,42,degradation_penalty_optimized,57.49948471784592
+training_summary,tau_time,A1: tau + time,42,degradation_penalty_with_hold,57.5593389236019
+training_summary,tau_time,A1: tau + time,42,degradation_component_at_3acm2_mv_optimized,56.655758531105604
+training_summary,tau_time,A1: tau + time,42,degradation_component_at_3acm2_mv_with_hold,56.714734458368646
+held_out_diagnostic,full,A3 + current + history,42,rmse,54.48404562046232
+held_out_diagnostic,full,A3 + current + history,42,mae,44.7473290990468
+held_out_diagnostic,full,A3 + current + history,42,bias,-12.186479528956003
+held_out_diagnostic,full,A3 + current + history,42,normalized_rmse,0.8253217557805056
+held_out_diagnostic,full,A3 + current + history,42,train_states,6392.0
+held_out_diagnostic,full,A3 + current + history,42,test_states,1598.0
+held_out_diagnostic,full,A3 + current + history,42,unseen_bin_fraction,0.0
+held_out_diagnostic,full,A3 + current + history,42,table_allocated_cells,729.0
+held_out_diagnostic,full,A3 + current + history,42,table_effective_cells,729.0
+held_out_diagnostic,full,A3 + current + history,42,table_occupied_cells,33.0
+held_out_diagnostic,full,A3 + current + history,42,table_coverage_fraction,0.04526748971193416
+held_out_diagnostic,full,A3 + current + history,42,table_value_storage_bytes,2916.0
+held_out_diagnostic,full,A3 + current + history,42,table_auxiliary_storage_bytes,5832.0
+held_out_diagnostic,full,A3 + current + history,42,equal_resolution_dense_cells,282429536481.0
+held_out_diagnostic,full,A3 + current + history,42,equal_resolution_dense_value_bytes,1129718145924.0
+held_out_diagnostic,full,A3 + current + history,42,return_normalization_std_train,66.01552090304082
+held_out_diagnostic,full,A3 + current + history,42,fit_seconds,0.004326145000959514
+held_out_diagnostic,full,A3 + current + history,42,prediction_seconds,0.001253250000445405
+held_out_diagnostic,full,A3 + current + history,42,fit_cpu_seconds,0.004342104002716951
+held_out_diagnostic,full,A3 + current + history,42,prediction_cpu_seconds,0.0012550149986054748
+held_out_diagnostic,full,A3 + current + history,42,gradient_updates,0.0
+held_out_diagnostic,full,A3 + current + history,42,runtime_seconds,0.005579395001404919
+held_out_diagnostic,full,A3 + current + history,42,peak_process_rss_mb,1163.08203125
+held_out_diagnostic,full,A3 + current + history,42,peak_cuda_allocated_mb,9.78076171875
+held_out_diagnostic,full,A3 + current + history,42,peak_cuda_reserved_mb,22.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,rmse,67.06675797509553
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,mae,57.854384574774556
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,bias,-11.364349449244967
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,normalized_rmse,1.0159240896333863
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,train_states,6392.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,test_states,1598.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,unseen_bin_fraction,0.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,table_allocated_cells,81.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,table_effective_cells,3.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,table_occupied_cells,1.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,table_coverage_fraction,0.3333333333333333
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,table_value_storage_bytes,324.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,table_auxiliary_storage_bytes,648.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,equal_resolution_dense_cells,81.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,equal_resolution_dense_value_bytes,324.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,return_normalization_std_train,66.01552090304082
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,fit_seconds,0.0020392119986354373
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,prediction_seconds,0.0006775869987905025
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,fit_cpu_seconds,0.0020406979965628125
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,prediction_cpu_seconds,0.0006790779989387374
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,gradient_updates,0.0
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,runtime_seconds,0.00271679899742594
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,peak_process_rss_mb,1163.08203125
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,peak_cuda_allocated_mb,9.59033203125
+held_out_diagnostic,tau_coarse,Coarse tau diagnostic,42,peak_cuda_reserved_mb,22.0
+held_out_diagnostic,tau,A0 tau table,42,rmse,82.23266230906549
+held_out_diagnostic,tau,A0 tau table,42,mae,67.50387820198966
+held_out_diagnostic,tau,A0 tau table,42,bias,-20.30491055939177
+held_out_diagnostic,tau,A0 tau table,42,normalized_rmse,1.2456564938697268
+held_out_diagnostic,tau,A0 tau table,42,train_states,6392.0
+held_out_diagnostic,tau,A0 tau table,42,test_states,1598.0
+held_out_diagnostic,tau,A0 tau table,42,unseen_bin_fraction,0.0
+held_out_diagnostic,tau,A0 tau table,42,table_allocated_cells,81.0
+held_out_diagnostic,tau,A0 tau table,42,table_effective_cells,81.0
+held_out_diagnostic,tau,A0 tau table,42,table_occupied_cells,25.0
+held_out_diagnostic,tau,A0 tau table,42,table_coverage_fraction,0.30864197530864196
+held_out_diagnostic,tau,A0 tau table,42,table_value_storage_bytes,324.0
+held_out_diagnostic,tau,A0 tau table,42,table_auxiliary_storage_bytes,648.0
+held_out_diagnostic,tau,A0 tau table,42,equal_resolution_dense_cells,81.0
+held_out_diagnostic,tau,A0 tau table,42,equal_resolution_dense_value_bytes,324.0
+held_out_diagnostic,tau,A0 tau table,42,return_normalization_std_train,66.01552090304082
+held_out_diagnostic,tau,A0 tau table,42,fit_seconds,0.0027076570004282985
+held_out_diagnostic,tau,A0 tau table,42,prediction_seconds,0.0006790410006942693
+held_out_diagnostic,tau,A0 tau table,42,fit_cpu_seconds,0.0027088060014648363
+held_out_diagnostic,tau,A0 tau table,42,prediction_cpu_seconds,0.0006805819975852501
+held_out_diagnostic,tau,A0 tau table,42,gradient_updates,0.0
+held_out_diagnostic,tau,A0 tau table,42,runtime_seconds,0.003386698001122568
+held_out_diagnostic,tau,A0 tau table,42,peak_process_rss_mb,1162.78515625
+held_out_diagnostic,tau,A0 tau table,42,peak_cuda_allocated_mb,9.59033203125
+held_out_diagnostic,tau,A0 tau table,42,peak_cuda_reserved_mb,22.0
+held_out_diagnostic,tau_time_price,A2 + price,42,rmse,66.19818299273444
+held_out_diagnostic,tau_time_price,A2 + price,42,mae,55.997590112801014
+held_out_diagnostic,tau_time_price,A2 + price,42,bias,-7.169925790119653
+held_out_diagnostic,tau_time_price,A2 + price,42,normalized_rmse,1.0027669567276747
+held_out_diagnostic,tau_time_price,A2 + price,42,train_states,6392.0
+held_out_diagnostic,tau_time_price,A2 + price,42,test_states,1598.0
+held_out_diagnostic,tau_time_price,A2 + price,42,unseen_bin_fraction,0.0
+held_out_diagnostic,tau_time_price,A2 + price,42,table_allocated_cells,81.0
+held_out_diagnostic,tau_time_price,A2 + price,42,table_effective_cells,81.0
+held_out_diagnostic,tau_time_price,A2 + price,42,table_occupied_cells,19.0
+held_out_diagnostic,tau_time_price,A2 + price,42,table_coverage_fraction,0.2345679012345679
+held_out_diagnostic,tau_time_price,A2 + price,42,table_value_storage_bytes,324.0
+held_out_diagnostic,tau_time_price,A2 + price,42,table_auxiliary_storage_bytes,648.0
+held_out_diagnostic,tau_time_price,A2 + price,42,equal_resolution_dense_cells,531441.0
+held_out_diagnostic,tau_time_price,A2 + price,42,equal_resolution_dense_value_bytes,2125764.0
+held_out_diagnostic,tau_time_price,A2 + price,42,return_normalization_std_train,66.01552090304082
+held_out_diagnostic,tau_time_price,A2 + price,42,fit_seconds,0.002445414000249002
+held_out_diagnostic,tau_time_price,A2 + price,42,prediction_seconds,0.0009057800016307738
+held_out_diagnostic,tau_time_price,A2 + price,42,fit_cpu_seconds,0.00244702100098948
+held_out_diagnostic,tau_time_price,A2 + price,42,prediction_cpu_seconds,0.0009073719993466511
+held_out_diagnostic,tau_time_price,A2 + price,42,gradient_updates,0.0
+held_out_diagnostic,tau_time_price,A2 + price,42,runtime_seconds,0.003351194001879776
+held_out_diagnostic,tau_time_price,A2 + price,42,peak_process_rss_mb,1162.7890625
+held_out_diagnostic,tau_time_price,A2 + price,42,peak_cuda_allocated_mb,9.59033203125
+held_out_diagnostic,tau_time_price,A2 + price,42,peak_cuda_reserved_mb,22.0
+held_out_diagnostic,tau_time,A1: tau + time,42,rmse,63.673670495542716
+held_out_diagnostic,tau_time,A1: tau + time,42,mae,53.044600449107136
+held_out_diagnostic,tau_time,A1: tau + time,42,bias,-5.750179305703355
+held_out_diagnostic,tau_time,A1: tau + time,42,normalized_rmse,0.9645257603747812
+held_out_diagnostic,tau_time,A1: tau + time,42,train_states,6392.0
+held_out_diagnostic,tau_time,A1: tau + time,42,test_states,1598.0
+held_out_diagnostic,tau_time,A1: tau + time,42,unseen_bin_fraction,0.004380475594493116
+held_out_diagnostic,tau_time,A1: tau + time,42,table_allocated_cells,81.0
+held_out_diagnostic,tau_time,A1: tau + time,42,table_effective_cells,81.0
+held_out_diagnostic,tau_time,A1: tau + time,42,table_occupied_cells,18.0
+held_out_diagnostic,tau_time,A1: tau + time,42,table_coverage_fraction,0.2222222222222222
+held_out_diagnostic,tau_time,A1: tau + time,42,table_value_storage_bytes,324.0
+held_out_diagnostic,tau_time,A1: tau + time,42,table_auxiliary_storage_bytes,648.0
+held_out_diagnostic,tau_time,A1: tau + time,42,equal_resolution_dense_cells,6561.0
+held_out_diagnostic,tau_time,A1: tau + time,42,equal_resolution_dense_value_bytes,26244.0
+held_out_diagnostic,tau_time,A1: tau + time,42,return_normalization_std_train,66.01552090304082
+held_out_diagnostic,tau_time,A1: tau + time,42,fit_seconds,0.0022438149972003885
+held_out_diagnostic,tau_time,A1: tau + time,42,prediction_seconds,0.0007911659995443188
+held_out_diagnostic,tau_time,A1: tau + time,42,fit_cpu_seconds,0.0022447249975812156
+held_out_diagnostic,tau_time,A1: tau + time,42,prediction_cpu_seconds,0.0007927000006020535
+held_out_diagnostic,tau_time,A1: tau + time,42,gradient_updates,0.0
+held_out_diagnostic,tau_time,A1: tau + time,42,runtime_seconds,0.0030349809967447072
+held_out_diagnostic,tau_time,A1: tau + time,42,peak_process_rss_mb,1162.7890625
+held_out_diagnostic,tau_time,A1: tau + time,42,peak_cuda_allocated_mb,9.59033203125
+held_out_diagnostic,tau_time,A1: tau + time,42,peak_cuda_reserved_mb,22.0

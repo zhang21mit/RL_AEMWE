@@ -1,0 +1,1221 @@
+VALUE-FUNCTION ABLATION RESULTS
+Results directory: /content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training
+
+A0 = original tau table (default 81 bins); A1 adds decision index; A2 adds electricity price.
+A3 adds current and history; its exact bin coordinates and allocation are read from saved run metadata below.
+The default design allocates 81 value cells to each of A0, A1 and A2, and 729 cells to A3 (3 bins on each of 6 coordinates).
+These capacities are unequal; compare saved allocated/effective cell counts and storage bytes rather than assuming equal capacity.
+The effective Cartesian bin count depends on the allocation; any unused allocated cells do not add resolution.
+legacy_table is an optional alias of the original 1D A0 table, NOT ground truth or an independent fifth method.
+The optional tau_coarse diagnostic matches A3's tau-bin count (default 3) to help separate loss of tau resolution from adding state coordinates.
+Table coverage is occupied effective cells / effective Cartesian cells; unseen fractions count queries into unoccupied bins.
+
+ERROR DEFINITION
+Diagnostic target = sum of discounted simulated future rewards under the common fixed CM policy.
+Each separate diagnostic table is fitted on the same training targets and tested on the same held-out offsets.
+Residual = predicted return - target return; RMSE = sqrt(mean(residual^2)); MAE = mean(abs(residual)).
+Normalized RMSE = RMSE / standard deviation of the common training return targets.
+These are representation errors for that fixed policy, not errors relative to an optimal policy or measured experiments.
+Circular offsets reuse one observed price record; this is not validation on unseen market records.
+The saved optimized tables are not scored against each other's policy-dependent return targets.
+
+PLOTTING AND COMPUTE NOTES
+Bars show means, dots show available seeds, and whiskers show the observed seed min--max range (not confidence intervals).
+n counts available saved runs, not independent experiments; deterministic table fits can repeat across seeds.
+These table estimators are deterministic; seed repeats primarily measure timing variation, not statistical uncertainty in learned values.
+Training compute and diagnostic fitting compute are reported separately.
+Action-selection time is a subset of rollout time; do not add both when calculating total time.
+RSS is sampled peak process resident memory, not an isolated value-table footprint; CUDA allocation/reservation refer to the whole process.
+Training wall time excludes model setup, diagnostics, plotting and the final save; setup time is reported separately where logged.
+CPU seconds measure process CPU usage, not GPU kernel time. Missing CUDA metrics on CPU runs are unavailable, not zero.
+Absolute time and memory depend on hardware and background load; compare runs using the same device and rollout/training budgets.
+Missing fields are not converted to zero; incomplete runs appear only where logged data exist.
+
+DIAGNOSTIC SPLIT
+{
+  "train_offsets": [
+    0,
+    160,
+    240,
+    320,
+    400,
+    480,
+    560,
+    640
+  ],
+  "test_offsets": [
+    80,
+    720
+  ],
+  "train_states": 6392,
+  "test_states": 1598,
+  "return_normalization_std_train": 66.01552090304082,
+  "train_tau_range": [
+    0.0,
+    0.12101814895868301
+  ],
+  "test_tau_range": [
+    0.0,
+    0.12093215435743332
+  ],
+  "fixed_policy": "CM current from each shifted cost record, 10 s ramps, no value-based choices.",
+  "table_reference": "A0 uses original tau-bin averaging refitted to SAME CM targets; tau_coarse matches A3 tau resolution by default. Neither is ground truth.",
+  "scope": "Held-out circular alignments from the SAME observed price record; not unseen market trajectories.",
+  "separate_critic": true,
+  "no_test_tuning": true
+}
+
+HARDWARE AT RUN START
+{
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "cpu_threads": 6,
+  "rss_sampling_period_seconds": 0.05
+}
+
+SAVED TABLE CONFIGURATIONS
+[
+  {
+    "run": "full_seed42",
+    "table_budget": 729,
+    "a3_table_budget": 729,
+    "bins_a1": [
+      9,
+      9
+    ],
+    "bins_a2": [
+      9,
+      3,
+      3
+    ],
+    "bins_a3": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coarse_tau_bins": 3,
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "feature_schema": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a",
+      "history_older_end_a",
+      "history_latest_duration_s",
+      "history_latest_start_a",
+      "history_latest_end_a"
+    ],
+    "model": "full",
+    "seed": 42,
+    "active_features": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a"
+    ],
+    "bin_counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "tau_bin_interval": 0.13333334028720856,
+    "table_effective_cells": 729,
+    "table_axis_features": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a"
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "value_parameter_count": 729,
+    "equal_resolution_dense_cells": 282429536481,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_seed42",
+    "table_budget": 81,
+    "a3_table_budget": 729,
+    "bins_a1": [
+      9,
+      9
+    ],
+    "bins_a2": [
+      9,
+      3,
+      3
+    ],
+    "bins_a3": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coarse_tau_bins": 3,
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "feature_schema": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a",
+      "history_older_end_a",
+      "history_latest_duration_s",
+      "history_latest_start_a",
+      "history_latest_end_a"
+    ],
+    "model": "tau",
+    "seed": 42,
+    "active_features": [
+      "tau"
+    ],
+    "bin_counts": [
+      81
+    ],
+    "tau_bin_interval": 0.004999999888241291,
+    "table_effective_cells": 81,
+    "table_axis_features": [
+      "tau"
+    ],
+    "tau_bin_rule": "original float32 linspace interval, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 81,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_time_price_seed42",
+    "table_budget": 81,
+    "a3_table_budget": 729,
+    "bins_a1": [
+      9,
+      9
+    ],
+    "bins_a2": [
+      9,
+      3,
+      3
+    ],
+    "bins_a3": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coarse_tau_bins": 3,
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "feature_schema": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a",
+      "history_older_end_a",
+      "history_latest_duration_s",
+      "history_latest_start_a",
+      "history_latest_end_a"
+    ],
+    "model": "tau_time_price",
+    "seed": 42,
+    "active_features": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh"
+    ],
+    "bin_counts": [
+      9,
+      3,
+      3
+    ],
+    "tau_bin_interval": 0.04444444552063942,
+    "table_effective_cells": 81,
+    "table_axis_features": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh"
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 531441,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_time_seed42",
+    "table_budget": 81,
+    "a3_table_budget": 729,
+    "bins_a1": [
+      9,
+      9
+    ],
+    "bins_a2": [
+      9,
+      3,
+      3
+    ],
+    "bins_a3": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "coarse_tau_bins": 3,
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "feature_schema": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a",
+      "history_older_end_a",
+      "history_latest_duration_s",
+      "history_latest_start_a",
+      "history_latest_end_a"
+    ],
+    "model": "tau_time",
+    "seed": 42,
+    "active_features": [
+      "tau",
+      "decision_index"
+    ],
+    "bin_counts": [
+      9,
+      9
+    ],
+    "tau_bin_interval": 0.04444444552063942,
+    "table_effective_cells": 81,
+    "table_axis_features": [
+      "tau",
+      "decision_index"
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 6561,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "full_seed42",
+    "scope": "separate common-target diagnostic",
+    "bin_counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "table_budget": 729,
+    "tau_bin_interval": 0.13333334028720856,
+    "table_effective_cells": 729,
+    "unused_storage_slots": 0,
+    "table_axis_features": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh",
+      "previous_current_a",
+      "history_older_duration_s",
+      "history_older_start_a"
+    ],
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "unvisited_value": 0.0,
+    "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+    "value_parameter_count": 729,
+    "equal_resolution_dense_cells": 282429536481,
+    "equal_resolution_dense_value_bytes": 1129718145924,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_coarse_seed42",
+    "scope": "separate common-target diagnostic",
+    "bin_counts": [
+      3
+    ],
+    "table_budget": 81,
+    "tau_bin_interval": 0.13333334028720856,
+    "table_effective_cells": 3,
+    "unused_storage_slots": 78,
+    "table_axis_features": [
+      "tau"
+    ],
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "unvisited_value": 0.0,
+    "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 81,
+    "equal_resolution_dense_value_bytes": 324,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_seed42",
+    "scope": "separate common-target diagnostic",
+    "bin_counts": [
+      81
+    ],
+    "table_budget": 81,
+    "tau_bin_interval": 0.004999999888241291,
+    "table_effective_cells": 81,
+    "unused_storage_slots": 0,
+    "table_axis_features": [
+      "tau"
+    ],
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "tau_bin_rule": "original float32 linspace interval, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "unvisited_value": 0.0,
+    "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 81,
+    "equal_resolution_dense_value_bytes": 324,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_time_price_seed42",
+    "scope": "separate common-target diagnostic",
+    "bin_counts": [
+      9,
+      3,
+      3
+    ],
+    "table_budget": 81,
+    "tau_bin_interval": 0.04444444552063942,
+    "table_effective_cells": 81,
+    "unused_storage_slots": 0,
+    "table_axis_features": [
+      "tau",
+      "decision_index",
+      "price_usd_per_mwh"
+    ],
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "unvisited_value": 0.0,
+    "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 531441,
+    "equal_resolution_dense_value_bytes": 2125764,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  },
+  {
+    "run": "tau_time_seed42",
+    "scope": "separate common-target diagnostic",
+    "bin_counts": [
+      9,
+      9
+    ],
+    "table_budget": 81,
+    "tau_bin_interval": 0.04444444552063942,
+    "table_effective_cells": 81,
+    "unused_storage_slots": 0,
+    "table_axis_features": [
+      "tau",
+      "decision_index"
+    ],
+    "feature_bounds": [
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        799.0
+      ],
+      [
+        0.0,
+        1175.56
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        200.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        0.0,
+        12.0
+      ]
+    ],
+    "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+    "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+    "unvisited_value": 0.0,
+    "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+    "value_parameter_count": 81,
+    "equal_resolution_dense_cells": 6561,
+    "equal_resolution_dense_value_bytes": 26244,
+    "representation": "bin-based table; declared per-model capacity, no value neural network"
+  }
+]
+
+COMPUTE SESSIONS: full seed 42
+[
+  {
+    "start_epoch": 1,
+    "hardware": {
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "torch_version": "2.11.0+cu130",
+      "device": "cuda",
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_threads": 6,
+      "rss_sampling_period_seconds": 0.05
+    },
+    "setup_seconds": 0.008303894999698969
+  }
+]
+
+COMPUTE SESSIONS: tau seed 42
+[
+  {
+    "start_epoch": 1,
+    "hardware": {
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "torch_version": "2.11.0+cu130",
+      "device": "cuda",
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_threads": 6,
+      "rss_sampling_period_seconds": 0.05
+    },
+    "setup_seconds": 0.053853026000069804
+  },
+  {
+    "start_epoch": 3,
+    "hardware": {
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "torch_version": "2.11.0+cu130",
+      "device": "cuda",
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_threads": 6,
+      "rss_sampling_period_seconds": 0.05
+    },
+    "setup_seconds": 0.05310289599992757
+  }
+]
+
+COMPUTE SESSIONS: tau_time_price seed 42
+[
+  {
+    "start_epoch": 1,
+    "hardware": {
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "torch_version": "2.11.0+cu130",
+      "device": "cuda",
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_threads": 6,
+      "rss_sampling_period_seconds": 0.05
+    },
+    "setup_seconds": 0.00850257700039947
+  }
+]
+
+COMPUTE SESSIONS: tau_time seed 42
+[
+  {
+    "start_epoch": 1,
+    "hardware": {
+      "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "torch_version": "2.11.0+cu130",
+      "device": "cuda",
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_threads": 6,
+      "rss_sampling_period_seconds": 0.05
+    },
+    "setup_seconds": 0.008424603999628744
+  }
+]
+
+DIAGNOSTIC HARDWARE: full seed 42
+{
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "cpu_threads": 6,
+  "rss_sampling_period_seconds": 0.05
+}
+
+DIAGNOSTIC HARDWARE: tau_coarse seed 42
+{
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "cpu_threads": 6,
+  "rss_sampling_period_seconds": 0.05
+}
+
+DIAGNOSTIC HARDWARE: tau seed 42
+{
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "cpu_threads": 6,
+  "rss_sampling_period_seconds": 0.05
+}
+
+DIAGNOSTIC HARDWARE: tau_time_price seed 42
+{
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "cpu_threads": 6,
+  "rss_sampling_period_seconds": 0.05
+}
+
+DIAGNOSTIC HARDWARE: tau_time seed 42
+{
+  "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "cpu_threads": 6,
+  "rss_sampling_period_seconds": 0.05
+}
+
+COMMON HELD-OUT REPRESENTATION ERRORS
+A0 tau table
+  rmse: mean=82.232662; min=82.232662; max=82.232662; n=1
+  mae: mean=67.503878; min=67.503878; max=67.503878; n=1
+  normalized_rmse: mean=1.2456565; min=1.2456565; max=1.2456565; n=1
+  bias: mean=-20.304911; min=-20.304911; max=-20.304911; n=1
+  fit_seconds: mean=0.002707657; min=0.002707657; max=0.002707657; n=1
+  prediction_seconds: mean=0.000679041; min=0.000679041; max=0.000679041; n=1
+  fit_cpu_seconds: mean=0.002708806; min=0.002708806; max=0.002708806; n=1
+  prediction_cpu_seconds: mean=0.000680582; min=0.000680582; max=0.000680582; n=1
+  peak_process_rss_mb: mean=1162.7852; min=1162.7852; max=1162.7852; n=1
+  peak_cuda_allocated_mb: mean=9.590332; min=9.590332; max=9.590332; n=1
+  peak_cuda_reserved_mb: mean=22; min=22; max=22; n=1
+  unseen_bin_fraction: mean=0; min=0; max=0; n=1
+  table_effective_cells: mean=81; min=81; max=81; n=1
+  table_occupied_cells: mean=25; min=25; max=25; n=1
+  table_coverage_fraction: mean=0.30864198; min=0.30864198; max=0.30864198; n=1
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+A1: tau + time
+  rmse: mean=63.67367; min=63.67367; max=63.67367; n=1
+  mae: mean=53.0446; min=53.0446; max=53.0446; n=1
+  normalized_rmse: mean=0.96452576; min=0.96452576; max=0.96452576; n=1
+  bias: mean=-5.7501793; min=-5.7501793; max=-5.7501793; n=1
+  fit_seconds: mean=0.002243815; min=0.002243815; max=0.002243815; n=1
+  prediction_seconds: mean=0.000791166; min=0.000791166; max=0.000791166; n=1
+  fit_cpu_seconds: mean=0.002244725; min=0.002244725; max=0.002244725; n=1
+  prediction_cpu_seconds: mean=0.0007927; min=0.0007927; max=0.0007927; n=1
+  peak_process_rss_mb: mean=1162.7891; min=1162.7891; max=1162.7891; n=1
+  peak_cuda_allocated_mb: mean=9.590332; min=9.590332; max=9.590332; n=1
+  peak_cuda_reserved_mb: mean=22; min=22; max=22; n=1
+  unseen_bin_fraction: mean=0.0043804756; min=0.0043804756; max=0.0043804756; n=1
+  table_effective_cells: mean=81; min=81; max=81; n=1
+  table_occupied_cells: mean=18; min=18; max=18; n=1
+  table_coverage_fraction: mean=0.22222222; min=0.22222222; max=0.22222222; n=1
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+A2 + price
+  rmse: mean=66.198183; min=66.198183; max=66.198183; n=1
+  mae: mean=55.99759; min=55.99759; max=55.99759; n=1
+  normalized_rmse: mean=1.002767; min=1.002767; max=1.002767; n=1
+  bias: mean=-7.1699258; min=-7.1699258; max=-7.1699258; n=1
+  fit_seconds: mean=0.002445414; min=0.002445414; max=0.002445414; n=1
+  prediction_seconds: mean=0.00090578; min=0.00090578; max=0.00090578; n=1
+  fit_cpu_seconds: mean=0.002447021; min=0.002447021; max=0.002447021; n=1
+  prediction_cpu_seconds: mean=0.000907372; min=0.000907372; max=0.000907372; n=1
+  peak_process_rss_mb: mean=1162.7891; min=1162.7891; max=1162.7891; n=1
+  peak_cuda_allocated_mb: mean=9.590332; min=9.590332; max=9.590332; n=1
+  peak_cuda_reserved_mb: mean=22; min=22; max=22; n=1
+  unseen_bin_fraction: mean=0; min=0; max=0; n=1
+  table_effective_cells: mean=81; min=81; max=81; n=1
+  table_occupied_cells: mean=19; min=19; max=19; n=1
+  table_coverage_fraction: mean=0.2345679; min=0.2345679; max=0.2345679; n=1
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+A3 + current + history
+  rmse: mean=54.484046; min=54.484046; max=54.484046; n=1
+  mae: mean=44.747329; min=44.747329; max=44.747329; n=1
+  normalized_rmse: mean=0.82532176; min=0.82532176; max=0.82532176; n=1
+  bias: mean=-12.18648; min=-12.18648; max=-12.18648; n=1
+  fit_seconds: mean=0.004326145; min=0.004326145; max=0.004326145; n=1
+  prediction_seconds: mean=0.00125325; min=0.00125325; max=0.00125325; n=1
+  fit_cpu_seconds: mean=0.004342104; min=0.004342104; max=0.004342104; n=1
+  prediction_cpu_seconds: mean=0.001255015; min=0.001255015; max=0.001255015; n=1
+  peak_process_rss_mb: mean=1163.082; min=1163.082; max=1163.082; n=1
+  peak_cuda_allocated_mb: mean=9.7807617; min=9.7807617; max=9.7807617; n=1
+  peak_cuda_reserved_mb: mean=22; min=22; max=22; n=1
+  unseen_bin_fraction: mean=0; min=0; max=0; n=1
+  table_effective_cells: mean=729; min=729; max=729; n=1
+  table_occupied_cells: mean=33; min=33; max=33; n=1
+  table_coverage_fraction: mean=0.04526749; min=0.04526749; max=0.04526749; n=1
+  table_value_storage_bytes: mean=2916; min=2916; max=2916; n=1
+  table_auxiliary_storage_bytes: mean=5832; min=5832; max=5832; n=1
+Coarse tau diagnostic
+  rmse: mean=67.066758; min=67.066758; max=67.066758; n=1
+  mae: mean=57.854385; min=57.854385; max=57.854385; n=1
+  normalized_rmse: mean=1.0159241; min=1.0159241; max=1.0159241; n=1
+  bias: mean=-11.364349; min=-11.364349; max=-11.364349; n=1
+  fit_seconds: mean=0.002039212; min=0.002039212; max=0.002039212; n=1
+  prediction_seconds: mean=0.000677587; min=0.000677587; max=0.000677587; n=1
+  fit_cpu_seconds: mean=0.002040698; min=0.002040698; max=0.002040698; n=1
+  prediction_cpu_seconds: mean=0.000679078; min=0.000679078; max=0.000679078; n=1
+  peak_process_rss_mb: mean=1163.082; min=1163.082; max=1163.082; n=1
+  peak_cuda_allocated_mb: mean=9.590332; min=9.590332; max=9.590332; n=1
+  peak_cuda_reserved_mb: mean=22; min=22; max=22; n=1
+  unseen_bin_fraction: mean=0; min=0; max=0; n=1
+  table_effective_cells: mean=3; min=3; max=3; n=1
+  table_occupied_cells: mean=1; min=1; max=1; n=1
+  table_coverage_fraction: mean=0.33333333; min=0.33333333; max=0.33333333; n=1
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+
+FINAL OPTIMIZED SCHEDULE AND TRAINING COST
+A0 tau table
+  discounted_return_optimized: mean=11.820792; min=11.820792; max=11.820792; n=1
+  terminal_tau_with_hold: mean=0.047295258; min=0.047295258; max=0.047295258; n=1
+  degradation_component_at_3acm2_mv_with_hold: mean=55.921518; min=55.921518; max=55.921518; n=1
+  hydrogen_kg_with_hold: mean=0.057819008; min=0.057819008; max=0.057819008; n=1
+  energy_kwh_with_hold: mean=3.2334619; min=3.2334619; max=3.2334619; n=1
+  sec_kwh_per_kg_with_hold: mean=55.923857; min=55.923857; max=55.923857; n=1
+  net_revenue_usd_with_hold: mean=0.080175488; min=0.080175488; max=0.080175488; n=1
+  runtime_seconds: mean=5147.4481; min=5147.4481; max=5147.4481; n=1
+  setup_seconds: mean=0.10695592; min=0.10695592; max=0.10695592; n=1
+  fit_seconds_total: mean=0.13058899; min=0.13058899; max=0.13058899; n=1
+  rollout_seconds_total: mean=5146.4919; min=5146.4919; max=5146.4919; n=1
+  action_selection_seconds_total: mean=3203.4688; min=3203.4688; max=3203.4688; n=1
+  training_cpu_seconds_total: mean=5157.5678; min=5157.5678; max=5157.5678; n=1
+  value_parameter_count: mean=81; min=81; max=81; n=1
+  candidate_evaluations: mean=1.0315127e+09; min=1.0315127e+09; max=1.0315127e+09; n=1
+  peak_process_rss_mb: mean=1165.2539; min=1165.2539; max=1165.2539; n=1
+  peak_cuda_allocated_mb: mean=348.8335; min=348.8335; max=348.8335; n=1
+  peak_cuda_reserved_mb: mean=630; min=630; max=630; n=1
+  table_effective_cells: mean=81; min=81; max=81; n=1
+  table_occupied_cells: mean=25; min=25; max=25; n=1
+  table_coverage_fraction: mean=0.30864198; min=0.30864198; max=0.30864198; n=1
+  table_unseen_fraction: not logged
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+  control_value_queries: mean=1.0315127e+09; min=1.0315127e+09; max=1.0315127e+09; n=1
+  control_unseen_bin_fraction: mean=0; min=0; max=0; n=1
+  training_tau_min: mean=0; min=0; max=0; n=1
+  training_tau_max: mean=0.12101815; min=0.12101815; max=0.12101815; n=1
+  equal_resolution_dense_cells: mean=81; min=81; max=81; n=1
+  equal_resolution_dense_value_bytes: mean=324; min=324; max=324; n=1
+A1: tau + time
+  discounted_return_optimized: mean=11.832993; min=11.832993; max=11.832993; n=1
+  terminal_tau_with_hold: mean=0.047966116; min=0.047966116; max=0.047966116; n=1
+  degradation_component_at_3acm2_mv_with_hold: mean=56.714734; min=56.714734; max=56.714734; n=1
+  hydrogen_kg_with_hold: mean=0.057804181; min=0.057804181; max=0.057804181; n=1
+  energy_kwh_with_hold: mean=3.233839; min=3.233839; max=3.233839; n=1
+  sec_kwh_per_kg_with_hold: mean=55.944725; min=55.944725; max=55.944725; n=1
+  net_revenue_usd_with_hold: mean=0.080242153; min=0.080242153; max=0.080242153; n=1
+  runtime_seconds: mean=5389.6708; min=5389.6708; max=5389.6708; n=1
+  setup_seconds: mean=0.008424604; min=0.008424604; max=0.008424604; n=1
+  fit_seconds_total: mean=0.088854441; min=0.088854441; max=0.088854441; n=1
+  rollout_seconds_total: mean=5388.7053; min=5388.7053; max=5388.7053; n=1
+  action_selection_seconds_total: mean=3444.1633; min=3444.1633; max=3444.1633; n=1
+  training_cpu_seconds_total: mean=5399.8131; min=5399.8131; max=5399.8131; n=1
+  value_parameter_count: mean=81; min=81; max=81; n=1
+  candidate_evaluations: mean=1.0295548e+09; min=1.0295548e+09; max=1.0295548e+09; n=1
+  peak_process_rss_mb: mean=1165.6172; min=1165.6172; max=1165.6172; n=1
+  peak_cuda_allocated_mb: mean=348.8335; min=348.8335; max=348.8335; n=1
+  peak_cuda_reserved_mb: mean=906; min=906; max=906; n=1
+  table_effective_cells: mean=81; min=81; max=81; n=1
+  table_occupied_cells: mean=23; min=23; max=23; n=1
+  table_coverage_fraction: mean=0.28395062; min=0.28395062; max=0.28395062; n=1
+  table_unseen_fraction: not logged
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+  control_value_queries: mean=1.0295548e+09; min=1.0295548e+09; max=1.0295548e+09; n=1
+  control_unseen_bin_fraction: mean=0.007121035; min=0.007121035; max=0.007121035; n=1
+  training_tau_min: mean=0; min=0; max=0; n=1
+  training_tau_max: mean=0.12101815; min=0.12101815; max=0.12101815; n=1
+  equal_resolution_dense_cells: mean=6561; min=6561; max=6561; n=1
+  equal_resolution_dense_value_bytes: mean=26244; min=26244; max=26244; n=1
+A2 + price
+  discounted_return_optimized: mean=11.832993; min=11.832993; max=11.832993; n=1
+  terminal_tau_with_hold: mean=0.047966399; min=0.047966399; max=0.047966399; n=1
+  degradation_component_at_3acm2_mv_with_hold: mean=56.715069; min=56.715069; max=56.715069; n=1
+  hydrogen_kg_with_hold: mean=0.057803994; min=0.057803994; max=0.057803994; n=1
+  energy_kwh_with_hold: mean=3.2338262; min=3.2338262; max=3.2338262; n=1
+  sec_kwh_per_kg_with_hold: mean=55.944685; min=55.944685; max=55.944685; n=1
+  net_revenue_usd_with_hold: mean=0.080242202; min=0.080242202; max=0.080242202; n=1
+  runtime_seconds: mean=5453.1004; min=5453.1004; max=5453.1004; n=1
+  setup_seconds: mean=0.008502577; min=0.008502577; max=0.008502577; n=1
+  fit_seconds_total: mean=0.10303743; min=0.10303743; max=0.10303743; n=1
+  rollout_seconds_total: mean=5452.1072; min=5452.1072; max=5452.1072; n=1
+  action_selection_seconds_total: mean=3496.4484; min=3496.4484; max=3496.4484; n=1
+  training_cpu_seconds_total: mean=5464.0612; min=5464.0612; max=5464.0612; n=1
+  value_parameter_count: mean=81; min=81; max=81; n=1
+  candidate_evaluations: mean=1.0295807e+09; min=1.0295807e+09; max=1.0295807e+09; n=1
+  peak_process_rss_mb: mean=1165.8398; min=1165.8398; max=1165.8398; n=1
+  peak_cuda_allocated_mb: mean=348.8335; min=348.8335; max=348.8335; n=1
+  peak_cuda_reserved_mb: mean=906; min=906; max=906; n=1
+  table_effective_cells: mean=81; min=81; max=81; n=1
+  table_occupied_cells: mean=24; min=24; max=24; n=1
+  table_coverage_fraction: mean=0.2962963; min=0.2962963; max=0.2962963; n=1
+  table_unseen_fraction: not logged
+  table_value_storage_bytes: mean=324; min=324; max=324; n=1
+  table_auxiliary_storage_bytes: mean=648; min=648; max=648; n=1
+  control_value_queries: mean=1.0295807e+09; min=1.0295807e+09; max=1.0295807e+09; n=1
+  control_unseen_bin_fraction: mean=0.00031511081; min=0.00031511081; max=0.00031511081; n=1
+  training_tau_min: mean=0; min=0; max=0; n=1
+  training_tau_max: mean=0.12101815; min=0.12101815; max=0.12101815; n=1
+  equal_resolution_dense_cells: mean=531441; min=531441; max=531441; n=1
+  equal_resolution_dense_value_bytes: mean=2125764; min=2125764; max=2125764; n=1
+A3 + current + history
+  discounted_return_optimized: mean=11.261732; min=11.261732; max=11.261732; n=1
+  terminal_tau_with_hold: mean=0.048678373; min=0.048678373; max=0.048678373; n=1
+  degradation_component_at_3acm2_mv_with_hold: mean=57.556901; min=57.556901; max=57.556901; n=1
+  hydrogen_kg_with_hold: mean=0.057957613; min=0.057957613; max=0.057957613; n=1
+  energy_kwh_with_hold: mean=3.2438292; min=3.2438292; max=3.2438292; n=1
+  sec_kwh_per_kg_with_hold: mean=55.968992; min=55.968992; max=55.968992; n=1
+  net_revenue_usd_with_hold: mean=0.080178374; min=0.080178374; max=0.080178374; n=1
+  runtime_seconds: mean=5657.8347; min=5657.8347; max=5657.8347; n=1
+  setup_seconds: mean=0.008303895; min=0.008303895; max=0.008303895; n=1
+  fit_seconds_total: mean=0.19690278; min=0.19690278; max=0.19690278; n=1
+  rollout_seconds_total: mean=5656.7637; min=5656.7637; max=5656.7637; n=1
+  action_selection_seconds_total: mean=3707.8344; min=3707.8344; max=3707.8344; n=1
+  training_cpu_seconds_total: mean=5668.4982; min=5668.4982; max=5668.4982; n=1
+  value_parameter_count: mean=729; min=729; max=729; n=1
+  candidate_evaluations: mean=1.0588687e+09; min=1.0588687e+09; max=1.0588687e+09; n=1
+  peak_process_rss_mb: mean=1166.2422; min=1166.2422; max=1166.2422; n=1
+  peak_cuda_allocated_mb: mean=348.84082; min=348.84082; max=348.84082; n=1
+  peak_cuda_reserved_mb: mean=906; min=906; max=906; n=1
+  table_effective_cells: mean=729; min=729; max=729; n=1
+  table_occupied_cells: mean=34; min=34; max=34; n=1
+  table_coverage_fraction: mean=0.046639232; min=0.046639232; max=0.046639232; n=1
+  table_unseen_fraction: not logged
+  table_value_storage_bytes: mean=2916; min=2916; max=2916; n=1
+  table_auxiliary_storage_bytes: mean=5832; min=5832; max=5832; n=1
+  control_value_queries: mean=1.0588687e+09; min=1.0588687e+09; max=1.0588687e+09; n=1
+  control_unseen_bin_fraction: mean=0.22817851; min=0.22817851; max=0.22817851; n=1
+  training_tau_min: mean=0; min=0; max=0; n=1
+  training_tau_max: mean=0.12101815; min=0.12101815; max=0.12101815; n=1
+  equal_resolution_dense_cells: mean=2.8242954e+11; min=2.8242954e+11; max=2.8242954e+11; n=1
+  equal_resolution_dense_value_bytes: mean=1.1297181e+12; min=1.1297181e+12; max=1.1297181e+12; n=1
+
+INTERPRETATION
+A lower held-out error indicates a better approximation to the common fixed-policy return targets.
+A higher final optimized return indicates better simulated performance for the prescribed price sequence.
+The reported degradation voltage component is simulated f_theta(3 A/cm2)*tau, not a measured cell-voltage increment.
+Final hydrogen, energy, economics and degradation include the extra final hold; optimized return excludes it.
+The error and final policy performance measure different things; compare both before judging whether more state variables help.
+
+CAPACITY AND BIN-RESOLUTION INTERPRETATION
+A3 uses a larger value-cell budget than A0--A2 in the default design; this is not a strictly equal-capacity ablation.
+Even with its larger total table, A3 has fewer bins along tau than A0; inspect the saved per-axis allocations.
+Performance reflects that quantization and training-data coverage as well as the state information supplied.
+Differences cannot be attributed solely to state dimension because capacity and per-axis resolution also change.
+Poorer results for a multidimensional table do not establish that the extra state information is intrinsically unhelpful.
+Value-storage bytes count the allocated values; auxiliary storage and process/GPU memory are separately reported.
+
+FUTURE WORK
+Neural value approximation could be investigated to represent additional state information without a dense Cartesian table.
+It is not implemented or validated in this study, and improvement is not assumed.
+
+FIGURES
+plots/held_out_value_errors.png
+plots/held_out_value_errors.pdf
+plots/final_schedule_outcomes.png
+plots/final_schedule_outcomes.pdf
+plots/training_compute.png
+plots/training_compute.pdf
+plots/diagnostic_compute.png
+plots/diagnostic_compute.pdf
+plots/training_return_vs_wall_time.png
+plots/training_return_vs_wall_time.pdf
+plots/diagnostic_error_vs_fit_time.png
+plots/diagnostic_error_vs_fit_time.pdf
+plots/table_coverage.png
+plots/table_coverage.pdf

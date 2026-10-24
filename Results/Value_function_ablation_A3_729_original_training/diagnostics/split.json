@@ -1,0 +1,32 @@
+{
+  "train_offsets": [
+    0,
+    160,
+    240,
+    320,
+    400,
+    480,
+    560,
+    640
+  ],
+  "test_offsets": [
+    80,
+    720
+  ],
+  "train_states": 6392,
+  "test_states": 1598,
+  "return_normalization_std_train": 66.01552090304082,
+  "train_tau_range": [
+    0.0,
+    0.12101814895868301
+  ],
+  "test_tau_range": [
+    0.0,
+    0.12093215435743332
+  ],
+  "fixed_policy": "CM current from each shifted cost record, 10 s ramps, no value-based choices.",
+  "table_reference": "A0 uses original tau-bin averaging refitted to SAME CM targets; tau_coarse matches A3 tau resolution by default. Neither is ground truth.",
+  "scope": "Held-out circular alignments from the SAME observed price record; not unseen market trajectories.",
+  "separate_critic": true,
+  "no_test_tuning": true
+}

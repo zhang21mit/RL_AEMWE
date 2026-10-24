@@ -1,0 +1,765 @@
+{
+  "completed_training_runs": 4,
+  "completed_diagnostic_fits": 5,
+  "table_configurations": [
+    {
+      "run": "full_seed42",
+      "table_budget": 729,
+      "a3_table_budget": 729,
+      "bins_a1": [
+        9,
+        9
+      ],
+      "bins_a2": [
+        9,
+        3,
+        3
+      ],
+      "bins_a3": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "coarse_tau_bins": 3,
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "feature_schema": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a",
+        "history_older_end_a",
+        "history_latest_duration_s",
+        "history_latest_start_a",
+        "history_latest_end_a"
+      ],
+      "model": "full",
+      "seed": 42,
+      "active_features": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a"
+      ],
+      "bin_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "tau_bin_interval": 0.13333334028720856,
+      "table_effective_cells": 729,
+      "table_axis_features": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a"
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "value_parameter_count": 729,
+      "equal_resolution_dense_cells": 282429536481,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_seed42",
+      "table_budget": 81,
+      "a3_table_budget": 729,
+      "bins_a1": [
+        9,
+        9
+      ],
+      "bins_a2": [
+        9,
+        3,
+        3
+      ],
+      "bins_a3": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "coarse_tau_bins": 3,
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "feature_schema": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a",
+        "history_older_end_a",
+        "history_latest_duration_s",
+        "history_latest_start_a",
+        "history_latest_end_a"
+      ],
+      "model": "tau",
+      "seed": 42,
+      "active_features": [
+        "tau"
+      ],
+      "bin_counts": [
+        81
+      ],
+      "tau_bin_interval": 0.004999999888241291,
+      "table_effective_cells": 81,
+      "table_axis_features": [
+        "tau"
+      ],
+      "tau_bin_rule": "original float32 linspace interval, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 81,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_time_price_seed42",
+      "table_budget": 81,
+      "a3_table_budget": 729,
+      "bins_a1": [
+        9,
+        9
+      ],
+      "bins_a2": [
+        9,
+        3,
+        3
+      ],
+      "bins_a3": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "coarse_tau_bins": 3,
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "feature_schema": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a",
+        "history_older_end_a",
+        "history_latest_duration_s",
+        "history_latest_start_a",
+        "history_latest_end_a"
+      ],
+      "model": "tau_time_price",
+      "seed": 42,
+      "active_features": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh"
+      ],
+      "bin_counts": [
+        9,
+        3,
+        3
+      ],
+      "tau_bin_interval": 0.04444444552063942,
+      "table_effective_cells": 81,
+      "table_axis_features": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh"
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 531441,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_time_seed42",
+      "table_budget": 81,
+      "a3_table_budget": 729,
+      "bins_a1": [
+        9,
+        9
+      ],
+      "bins_a2": [
+        9,
+        3,
+        3
+      ],
+      "bins_a3": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "coarse_tau_bins": 3,
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "feature_schema": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a",
+        "history_older_end_a",
+        "history_latest_duration_s",
+        "history_latest_start_a",
+        "history_latest_end_a"
+      ],
+      "model": "tau_time",
+      "seed": 42,
+      "active_features": [
+        "tau",
+        "decision_index"
+      ],
+      "bin_counts": [
+        9,
+        9
+      ],
+      "tau_bin_interval": 0.04444444552063942,
+      "table_effective_cells": 81,
+      "table_axis_features": [
+        "tau",
+        "decision_index"
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 6561,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "full_seed42",
+      "scope": "separate common-target diagnostic",
+      "bin_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "table_budget": 729,
+      "tau_bin_interval": 0.13333334028720856,
+      "table_effective_cells": 729,
+      "unused_storage_slots": 0,
+      "table_axis_features": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh",
+        "previous_current_a",
+        "history_older_duration_s",
+        "history_older_start_a"
+      ],
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "unvisited_value": 0.0,
+      "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+      "value_parameter_count": 729,
+      "equal_resolution_dense_cells": 282429536481,
+      "equal_resolution_dense_value_bytes": 1129718145924,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_coarse_seed42",
+      "scope": "separate common-target diagnostic",
+      "bin_counts": [
+        3
+      ],
+      "table_budget": 81,
+      "tau_bin_interval": 0.13333334028720856,
+      "table_effective_cells": 3,
+      "unused_storage_slots": 78,
+      "table_axis_features": [
+        "tau"
+      ],
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "unvisited_value": 0.0,
+      "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 81,
+      "equal_resolution_dense_value_bytes": 324,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_seed42",
+      "scope": "separate common-target diagnostic",
+      "bin_counts": [
+        81
+      ],
+      "table_budget": 81,
+      "tau_bin_interval": 0.004999999888241291,
+      "table_effective_cells": 81,
+      "unused_storage_slots": 0,
+      "table_axis_features": [
+        "tau"
+      ],
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "tau_bin_rule": "original float32 linspace interval, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "unvisited_value": 0.0,
+      "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 81,
+      "equal_resolution_dense_value_bytes": 324,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_time_price_seed42",
+      "scope": "separate common-target diagnostic",
+      "bin_counts": [
+        9,
+        3,
+        3
+      ],
+      "table_budget": 81,
+      "tau_bin_interval": 0.04444444552063942,
+      "table_effective_cells": 81,
+      "unused_storage_slots": 0,
+      "table_axis_features": [
+        "tau",
+        "decision_index",
+        "price_usd_per_mwh"
+      ],
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "unvisited_value": 0.0,
+      "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 531441,
+      "equal_resolution_dense_value_bytes": 2125764,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    },
+    {
+      "run": "tau_time_seed42",
+      "scope": "separate common-target diagnostic",
+      "bin_counts": [
+        9,
+        9
+      ],
+      "table_budget": 81,
+      "tau_bin_interval": 0.04444444552063942,
+      "table_effective_cells": 81,
+      "unused_storage_slots": 0,
+      "table_axis_features": [
+        "tau",
+        "decision_index"
+      ],
+      "feature_bounds": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          799.0
+        ],
+        [
+          0.0,
+          1175.56
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          900.0
+        ],
+        [
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "tau_bin_rule": "uniform finite intervals tau_max/n_tau, endpoint/overflow clipped",
+      "other_bin_rule": "uniform intervals over declared bounds; endpoint/overflow clipped",
+      "unvisited_value": 0.0,
+      "update_rule": "mean of this epoch's returns per visited bin; retain prior values for unvisited bins",
+      "value_parameter_count": 81,
+      "equal_resolution_dense_cells": 6561,
+      "equal_resolution_dense_value_bytes": 26244,
+      "representation": "bin-based table; declared per-model capacity, no value neural network"
+    }
+  ],
+  "figure_files": [
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/held_out_value_errors.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/held_out_value_errors.pdf",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/final_schedule_outcomes.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/final_schedule_outcomes.pdf",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/training_compute.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/training_compute.pdf",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/diagnostic_compute.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/diagnostic_compute.pdf",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/training_return_vs_wall_time.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/training_return_vs_wall_time.pdf",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/diagnostic_error_vs_fit_time.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/diagnostic_error_vs_fit_time.pdf",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/table_coverage.png",
+    "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/table_coverage.pdf"
+  ],
+  "plot_data_csv": "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/plots/plot_data.csv",
+  "results_summary_txt": "/content/RL_AEMWE/Results/Value_function_ablation_A3_729_original_training/results_summary.txt",
+  "warnings": []
+}
