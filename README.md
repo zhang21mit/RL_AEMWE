@@ -142,8 +142,6 @@ python scripts/run_lambda_tau_sensitivity.py --output-dir Results/reproduction/l
 
 Use `--lambdas` to select other values and `--dry-run` to inspect the planned commands. Each script exposes its available options through `--help`.
 
-## Publication and provenance
+## Publication
 
 The associated study has been accepted in **Nature Chemical Engineering**. Bibliographic details will be updated after publication.
-
-This repository was prepared from the [`Zhen_version_20260413` branch of htang113/RL_AEMWE](https://github.com/htang113/RL_AEMWE/tree/Zhen_version_20260413), using source commit [`f860ca6551936b88970c4c8f89f3ae64d8e127e2`](https://github.com/htang113/RL_AEMWE/commit/f860ca6551936b88970c4c8f89f3ae64d8e127e2). The source repository records the development history. This publication copy documents the workflow and retains the scientific code, data, trained model and results.
