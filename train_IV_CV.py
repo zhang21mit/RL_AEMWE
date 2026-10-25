@@ -14,6 +14,7 @@ Outputs:
 import json
 import math
 import os
+import random
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -372,6 +373,13 @@ def run_leave_one_out_cv(
     test_downsample_mode="start",
     test_downsample_keep_last=True,
 ):
+    # Reject accidental resumes with different training settings. Output locations
+    # and checkpoint frequency may change without changing the training problem.
+    run_signature = dict(locals())
+    for key in ("output_dir", "run_name", "checkpoint_every", "resume_from", "auto_resume"):
+        run_signature.pop(key)
+    run_signature["trajectory_names"] = list(trajectory_names)
+    run_signature["device"] = str(device or "cuda")
     if len(trajectory_names) < 2:
         raise ValueError("Need at least 2 trajectories for CV.")
     if fixed_test_name is not None and fixed_test_name not in trajectory_names:
@@ -387,7 +395,10 @@ def run_leave_one_out_cv(
     os.makedirs(output_dir, exist_ok=True)
     if int(checkpoint_every) <= 0:
         raise ValueError("checkpoint_every must be >= 1.")
+    checkpoint_path = os.path.join(output_dir, f"{run_name}_checkpoint.pt")
     resume_path = str(resume_from).strip()
+    if not resume_path and auto_resume and os.path.isfile(checkpoint_path):
+        resume_path = checkpoint_path
     if resume_path and not os.path.exists(resume_path):
         raise FileNotFoundError(f"resume checkpoint not found: {resume_path}")
 
@@ -398,22 +409,77 @@ def run_leave_one_out_cv(
             torch.set_rng_state(state["torch"])
         if "numpy" in state:
             np.random.set_state(state["numpy"])
+        if "python" in state:
+            random.setstate(state["python"])
         if "cuda" in state and torch.cuda.is_available():
             torch.cuda.set_rng_state_all(state["cuda"])
+        if "mps" in state and torch.backends.mps.is_available():
+            torch.mps.set_rng_state(state["mps"])
 
-    def _optimizer_to_device(optimizer_obj):
-        for state in optimizer_obj.state.values():
-            for key, value in list(state.items()):
-                if torch.is_tensor(value):
-                    state[key] = value.to(device)
+    def _pack_rng_state():
+        state = {
+            "python": random.getstate(),
+            "numpy": np.random.get_state(),
+            "torch": torch.get_rng_state(),
+        }
+        if torch.cuda.is_available():
+            state["cuda"] = torch.cuda.get_rng_state_all()
+        if torch.backends.mps.is_available():
+            state["mps"] = torch.mps.get_rng_state()
+        return state
 
-    resume_ckpt = torch.load(resume_path, map_location="cpu") if resume_path else None
+    def _cpu_copy(value):
+        if torch.is_tensor(value):
+            return value.detach().cpu().clone()
+        if isinstance(value, dict):
+            return {key: _cpu_copy(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [_cpu_copy(item) for item in value]
+        if isinstance(value, tuple):
+            return tuple(_cpu_copy(item) for item in value)
+        return value
+
+    def _save_checkpoint(payload):
+        # A failed write never replaces the last complete checkpoint.
+        temporary_path = checkpoint_path + ".tmp"
+        with open(temporary_path, "wb") as handle:
+            torch.save(_cpu_copy(payload), handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary_path, checkpoint_path)
+
+    # Resume files are locally generated, trusted checkpoints containing NumPy
+    # arrays and Python RNG state, not weights-only model downloads.
+    resume_ckpt = (
+        torch.load(resume_path, map_location="cpu", weights_only=False)
+        if resume_path else None
+    )
+    if resume_ckpt is not None and "run_signature" in resume_ckpt:
+        saved_signature = resume_ckpt["run_signature"]
+        changed = [key for key, value in run_signature.items()
+                   if saved_signature.get(key) != value]
+        if changed:
+            raise ValueError("Resume training settings differ: " + ", ".join(changed))
 
     online_log_path = os.path.join(output_dir, f"{run_name}_loss_online.txt")
-    online_mode = "a" if (resume_ckpt is not None and os.path.exists(online_log_path)) else "w"
-    with open(online_log_path, online_mode) as f:
-        if online_mode == "w":
-            f.write("fold_idx,test_name,epoch,train_mse,test_mse\n")
+    # Rebuild from the checkpoint rather than appending duplicate/stale rows
+    # written after the last checkpoint if the previous process was interrupted.
+    if resume_ckpt is not None:
+        saved_train = np.asarray(resume_ckpt["train_loss_mat"])
+        saved_test = np.asarray(resume_ckpt["test_loss_mat"])
+        expected_shape = (len(trajectory_names), int(epochs))
+        if saved_train.shape != expected_shape or saved_test.shape != expected_shape:
+            raise ValueError("Checkpoint loss-array shape does not match this run.")
+    with open(online_log_path, "w") as f:
+        f.write("fold_idx,test_name,epoch,train_mse,test_mse\n")
+        if resume_ckpt is not None:
+            for saved_fold, saved_name in enumerate(trajectory_names):
+                for saved_epoch in np.flatnonzero(np.isfinite(saved_test[saved_fold])):
+                    f.write(
+                        f"{saved_fold + 1},{saved_name},{saved_epoch + 1},"
+                        f"{saved_train[saved_fold, saved_epoch]},"
+                        f"{saved_test[saved_fold, saved_epoch]}\n"
+                    )
     with open(os.path.join("Data", "Benchmark", "fitted_parameters.json"), "r") as file:
         fitted_params = json.load(file)
 
@@ -542,9 +608,11 @@ def run_leave_one_out_cv(
         cv_high_count = int(resume_ckpt.get("cv_high_count", cv_high_count))
         cv_high_sse = float(resume_ckpt.get("cv_high_sse", cv_high_sse))
         cv_high_ae = float(resume_ckpt.get("cv_high_ae", cv_high_ae))
+        fold_test_overlay_plot_paths = list(resume_ckpt.get("fold_test_overlay_plot_paths", []))
+        fold_test_voltage_txt_paths = list(resume_ckpt.get("fold_test_voltage_txt_paths", []))
+        fold_best_model_paths = list(resume_ckpt.get("fold_best_model_paths", []))
         resume_fold_idx = int(resume_ckpt.get("resume_fold_idx", 0))
         resume_epoch_done = int(resume_ckpt.get("resume_epoch_done", 0))
-        _unpack_rng_state(resume_ckpt.get("rng_state"))
         print(
             f"[CV][Resume] fold index {resume_fold_idx}, "
             f"completed epochs in fold {resume_epoch_done}"
@@ -731,8 +799,9 @@ def run_leave_one_out_cv(
                     low_current_model.load_state_dict(fold_state["low_current_state_dict"])
                 optimizer_k.load_state_dict(fold_state["optimizer_k_state_dict"])
                 optimizer_c.load_state_dict(fold_state["optimizer_c_state_dict"])
-                _optimizer_to_device(optimizer_k)
-                _optimizer_to_device(optimizer_c)
+                # Optimizer.load_state_dict casts moment tensors to each
+                # parameter's device, keeping non-capturable Adam step counts
+                # on CPU as required by PyTorch.
                 if (
                     scheduler_k is not None
                     and fold_state.get("scheduler_k_state_dict") is not None
@@ -765,6 +834,8 @@ def run_leave_one_out_cv(
                     "best_eval_low_current_state", best_eval_low_current_state
                 )
                 epoch_start = int(resume_epoch_done)
+                if fold_state.get("early_stopped", False):
+                    epoch_start = int(epochs)
                 print(
                     f"[CV][Resume] fold {fold_idx + 1} continue at epoch {epoch_start + 1}"
                 )
@@ -795,6 +866,10 @@ def run_leave_one_out_cv(
         fold_anneal_active = bool(low_current_gate and gate_temp_anneal)
         fold_anneal_T_start = float(gate_temp_start) if fold_anneal_active else 0.0
         fold_anneal_T_end = float(gate_temperature) if fold_anneal_active else 0.0
+
+        if resume_ckpt is not None and fold_idx == resume_fold_idx:
+            # Restore only after reseeding and constructing/loading the models.
+            _unpack_rng_state(resume_ckpt.get("rng_state"))
 
         for epoch in range(epoch_start, epochs):
             if fold_anneal_active:
@@ -913,6 +988,11 @@ def run_leave_one_out_cv(
                 low_current_model=low_current_model,
                 corr_scale=test_eval_corr_scale,
             )
+            if not (math.isfinite(train_mse) and math.isfinite(test_mse)):
+                raise FloatingPointError(
+                    f"Non-finite MSE in fold {fold_idx + 1}, epoch {epoch + 1}; "
+                    "the previous complete checkpoint has been preserved."
+                )
             train_loss_mat[fold_idx, epoch] = train_mse
             test_loss_mat[fold_idx, epoch] = test_mse
             with open(online_log_path, "a") as f:
@@ -995,16 +1075,68 @@ def run_leave_one_out_cv(
             else:
                 epochs_without_improvement += 1
 
+            early_stopped = (
+                early_stopping_patience > 0
+                and epochs_without_improvement >= early_stopping_patience
+            )
+            if (
+                (epoch + 1) % int(checkpoint_every) == 0
+                or epoch + 1 == int(epochs)
+                or early_stopped
+            ):
+                _save_checkpoint({
+                    "checkpoint_version": 1,
+                    "run_signature": run_signature,
+                    "train_loss_mat": train_loss_mat,
+                    "test_loss_mat": test_loss_mat,
+                    "fold_best_rows": fold_best_rows,
+                    "lr_change_epochs": sorted(lr_change_epochs),
+                    "cv_low_count": cv_low_count,
+                    "cv_low_sse": cv_low_sse,
+                    "cv_low_ae": cv_low_ae,
+                    "cv_high_count": cv_high_count,
+                    "cv_high_sse": cv_high_sse,
+                    "cv_high_ae": cv_high_ae,
+                    "fold_test_overlay_plot_paths": fold_test_overlay_plot_paths,
+                    "fold_test_voltage_txt_paths": fold_test_voltage_txt_paths,
+                    "fold_best_model_paths": fold_best_model_paths,
+                    "resume_fold_idx": int(fold_idx),
+                    "resume_epoch_done": int(epoch + 1),
+                    "rng_state": _pack_rng_state(),
+                    "fold_state": {
+                        "kinetics_state_dict": kinetics_model.state_dict(),
+                        "corr_state_dict": corr_model.state_dict(),
+                        "low_current_state_dict": (
+                            low_current_model.state_dict() if low_current_model is not None else None
+                        ),
+                        "optimizer_k_state_dict": optimizer_k.state_dict(),
+                        "optimizer_c_state_dict": optimizer_c.state_dict(),
+                        "scheduler_k_state_dict": (
+                            scheduler_k.state_dict() if scheduler_k is not None else None
+                        ),
+                        "scheduler_c_state_dict": (
+                            scheduler_c.state_dict() if scheduler_c is not None else None
+                        ),
+                        "best_test_mse": best_test_mse,
+                        "best_train_mse": best_train_mse,
+                        "best_epoch": best_epoch,
+                        "epochs_without_improvement": epochs_without_improvement,
+                        "best_eval_test_mse": best_eval_test_mse,
+                        "best_eval_epoch": best_eval_epoch,
+                        "best_eval_kinetics_state": best_eval_kinetics_state,
+                        "best_eval_corr_state": best_eval_corr_state,
+                        "best_eval_low_current_state": best_eval_low_current_state,
+                        "early_stopped": early_stopped,
+                    },
+                })
+
             if (epoch + 1) % 100 == 0:
                 print(
                     f"[CV] fold {fold_idx + 1} epoch {epoch + 1:4d} | "
                     f"train {train_mse:.6f} | test {test_mse:.6f}"
                 )
 
-            if (
-                early_stopping_patience > 0
-                and epochs_without_improvement >= early_stopping_patience
-            ):
+            if early_stopped:
                 print(
                     f"[CV] fold {fold_idx + 1} early stop at epoch {epoch + 1} "
                     f"(best epoch {best_epoch}, best test {best_test_mse:.6f})"
@@ -1063,6 +1195,9 @@ def run_leave_one_out_cv(
                 "gate_exp_num_layers": int(gate_exp_num_layers),
                 "learnable_gate_temp": bool(learnable_gate_temp),
                 "disable_vcorr": bool(disable_vcorr),
+                "correction_scale_scope": "high_current_transient_only",
+                "gate_aux_loss_weight": float(gate_aux_loss_weight),
+                "gate_inference_only": bool(gate_inference_only),
                 "test_downsample_factor": int(test_downsample_factor),
                 "test_downsample_mode": str(test_downsample_mode),
                 "test_downsample_keep_last": bool(test_downsample_keep_last),
@@ -1259,6 +1394,9 @@ def run_leave_one_out_cv(
         "low_current_gate": bool(low_current_gate),
         "fixed_test_name": fixed_test_name,
         "disable_vcorr": bool(disable_vcorr),
+        "correction_scale_scope": "high_current_transient_only",
+        "gate_aux_loss_weight": float(gate_aux_loss_weight),
+        "gate_inference_only": bool(gate_inference_only),
         "test_downsample_factor": int(test_downsample_factor),
         "test_downsample_mode": str(test_downsample_mode),
         "test_downsample_keep_last": bool(test_downsample_keep_last),
@@ -1734,7 +1872,8 @@ if __name__ == "__main__":
         default=False,
         help=(
             "Disable high-current correction term by forcing corr_scale=0 in "
-            "both training and evaluation."
+            "both training and evaluation; retain the low-current response "
+            "when --low-current-gate or --low-current-exp is enabled."
         ),
     )
     parser.add_argument(

@@ -773,7 +773,8 @@ def low_current_decay_voltage(t_relative_raw, decay_raw_params):
 
     t_rel = torch.clamp(t_relative_raw, min=0.0)
     scaled = t_rel / tau
-    scaled = torch.clamp(scaled, min=1e-12)
+    # A tensor bound keeps MPS from conflating this tiny scalar floor with zero.
+    scaled = torch.clamp(scaled, min=scaled.new_tensor(1e-12))
     exponent = torch.clamp(beta * torch.log(scaled), min=-80.0, max=80.0)
     scaled_pow_beta = torch.exp(exponent)
     return A * torch.exp(-scaled_pow_beta)
@@ -823,7 +824,9 @@ def predict(
 
     use_gate = getattr(corr_model, "low_current_gate", False)
     cs = float(corr_scale)
-    if cs == 0.0:
+    # corr_scale controls only the transient correction. The gated low-current
+    # response uses separate outputs from this network and must remain active.
+    if cs == 0.0 and not use_gate:
         v_corr = torch.zeros_like(V0)
         exp_raw = None
     else:
@@ -936,7 +939,9 @@ def loss_function(
 
         use_gate = getattr(corr_model, "low_current_gate", False)
         cs = float(corr_scale)
-        if cs == 0.0:
+        # Retain the low-current outputs (and their auxiliary training loss)
+        # when ablating only the transient correction.
+        if cs == 0.0 and not use_gate:
             v_corr = torch.zeros_like(V0)
             exp_raw = None
         else:

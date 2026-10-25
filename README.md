@@ -72,6 +72,22 @@ python train_IV_CV.py --fixed-test-name CM_01 --disable-vcorr --no-low-current-g
 
 Omitting `--fixed-test-name` runs the cross-validation fold plan defined in `train_IV_CV.py`.
 
+### Corrected Figure 4B and 4D reproduction
+
+`--disable-vcorr` now removes only the transient-voltage correction. Figure 4B retains gated low-current relaxation; Figure 4D disables both branches. The unchanged `1e-12` decay floor is represented as a device tensor to prevent zero-time MPS gradient failures.
+
+The corrected B/D reference configuration uses 5000 epochs, seed 42, 14 training trajectories and the complete `CM_01` held-out trajectory, without test downsampling. The local reference runs use Apple M5/MPS with 32 GiB memory, Python 3.12.3, PyTorch 2.8.0 and NumPy 2.3.3. Figure 4A/C retain the existing archived runs. The runner and per-run configurations contain all training settings; source/input hashes and runtime versions record provenance.
+
+```bash
+python scripts/reproduce_figure4_bd.py --device mps --output-dir Results/reproduction/figure4_bd --dry-run
+python scripts/reproduce_figure4_bd.py --device mps --output-dir Results/reproduction/figure4_bd
+python scripts/reproduce_figure4_bd.py --device mps --output-dir Results/reproduction/figure4_bd --resume
+```
+
+Use `cuda` or `cpu` for other hardware; backend differences can change results. Dry-run checks inputs and prints settings. Resume uses compatible checkpoints saved every 100 epochs and preserves completed runs.
+
+With the retained `gate_inference_only=True` setting, logged **training MSE** uses the ungated main branch and averages the trajectory-mini-batch MSE values. It excludes smoothness regularization and B's low-current auxiliary loss, whose weight remains 0.5. **Test MSE** evaluates the complete prediction on `CM_01` after each epoch, including B's low-current branch. Thus B's two curves use different prediction definitions. The best checkpoint and saved prediction overlay are selected using `CM_01` MSE, so this trajectory also serves for checkpoint selection.
+
 ## Original one-variable value-function training
 
 ```bash

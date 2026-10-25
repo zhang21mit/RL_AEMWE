@@ -1,0 +1,2 @@
+test_name,best_epoch,best_train_mse,best_test_mse,best_eval_epoch,best_eval_test_mse,lowI_error_fraction,lowI_sample_fraction
+CM_01,1691,0.06115806537369887,0.03618940711021423,1691,0.03618940711021423,0.053165442935657926,0.20177324164329746
